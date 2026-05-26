@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNÉA Fashion | E-Commerce</title>
+    <style>
+        /* === GLOBAL RESET === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fffafc;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* === NAVBAR === */
+        nav {
+            background-color: #f8d7da;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav h1 {
+            color: #8b5e83;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #6d6875;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #b5838d;
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: #cdb4db;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #b5838d;
+        }
+		.wa-btn{
+		display: block;
+		text-align: center;
+		margin-top: 15px;
+		}
+		footer{
+		background-color: #8b5e83;
+		text-align: center;
+		padding: 20px;
+		color: white;
+		width: 100%;
+	    }
+
+        /* === HERO SECTION (Home) === */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 10%;
+            background: linear-gradient(135deg, #fde2e4, #fad2e1);
+        }
+
+        .hero-text {
+            width: 50%;
+        }
+
+        .hero-text h2 {
+            font-size: 48px;
+            color: #8b5e83;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero img {
+            width: 45%;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* === ABOUT BRAND === */
+        .about {
+            padding: 60px 10%;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        .about h2 {
+            color: #8b5e83;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #6d6875;
+            font-size: 16px;
+        }
+
+        /* === PRODUK (Min 10 Produk) === */
+        .produk {
+            padding: 60px 10%;
+            background-color: #fff0f3;
+            text-align: center;
+        }
+
+        .produk h2 {
+            color: #8b5e83;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+			width: 100%;
+			height: 420px;
+			object-fit: cover;
+			object-position: top;
+			border-radius: 10px;
+		}
+
+        .card h3 {
+            margin-top: 15px;
+            color: #6d6875;
+            font-size: 20px;
+        }
+		.card .desc {
+            font-size: 14px;
+            color: #888;
+            margin: 10px 0;
+        }
+
+        .card .price {
+            color: #b5838d;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* === TESTIMONI === */
+        .testimoni {
+            padding: 60px 10%;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        .testimoni h2 {
+            color: #8b5e83;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+
+        .testi-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .testi-box {
+            background-color: #ffe5ec;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .testi-box p {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testi-box h4 {
+            color: #8b5e83;
+        }
+
+        /* === KONTAK & CHECKOUT === */
+        .kontak {
+            padding: 60px 10%;
+            background-color: #fde2e4;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .kontak-info, .checkout-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .kontak h2 {
+            color: #8b5e83;
+            margin-bottom: 20px;
+        }
+
+        .checkout-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .checkout-form input, .checkout-form textarea {
+            padding: 12px;
+            border: 1px solid #cdb4db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: #8b5e83;
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text, .hero img {
+                width: 100%;
+            }
+            .hero-text {
+                margin-bottom: 30px;
+            }
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>LUNÉA</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#produk">Katalog</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="#kontak">Checkout</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h2>The Art of Soft Glamour</h2>
+            <p>LUNÉA menghadirkan koleksi fashion wanita dengan warna pastel yang elegan, nyaman dipakai, dan cocok untuk menemani di berbagai momen spesial.</p>
+            <a href="https://www.instagram.com/nabilamisha_fashion?igsh=amdmOGU0OWxxZzJw"target="_blank"class="btn">Shop Now</a>
+        </div>
+         <img src="Image/katalog.jpg" alt="Fashion LUNEA">
+    </section>
+
+    <section id="about" class="about">
+        <h2>The Journey Of LUNÉA</h2>
+        <p>Didirikan pada tahun 2026, LUNÉA lahir dari keinginan untuk menggabungkan kenyamanan dan estetika. Target market kami adalah wanita modern, mahasiswa, dan pekerja kantoran yang mencari pakaian dengan palet warna soft/pastel. Kami berkomitmen menggunakan bahan premium untuk mendukung momen Anda tanpa mengorbankan gaya.</p>
+    </section>
+
+    <section id="produk" class="produk">
+	<h2>Exclusive Collection LUNÉA</h2>
+        <div class="gallery">
+            <div class="card">
+                <img src= "Image/produk1.jpg" alt="Produk 1">
+                <h3>Eclat</h3>
+                <p class="desc">Dress formal chic dengan nuansa earthy yang classy.</p>
+                <p class="price">IDR 850.000</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+            <div class="card">
+                <img src= "Image/produk2.jpg" alt="Produk 2">
+                <h3>Nocturne</h3>
+                <p class="desc">Stelan putih modern dengan tampilan clean dan elegan.</p>
+                <p class="price">IDR 899.000</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+            <div class="card">
+                <img src= "Image/produk3.jpg" alt="Produk 3">
+                <h3>Aurora</h3>
+                <p class="desc">Gaun satin flowy yang mewah dan glamor.</p>
+                <p class="price">IDR 1.111.000</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+            <div class="card">
+                <img src= "Image/produk4.jpg" alt="Produk 4">
+                <h3>Soiree</h3>
+                <p class="desc">Gaun pesta pink lembut dengan detail elegan minimalis.</p>
+                <p class="price">IDR 1.500.000</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+            <div class="card">
+                 <img src= "Image/produk5.jpg" alt="Produk 5">
+                <h3>Nevara</h3>
+                <p class="desc">Top corset modern dengan gaya fashionable dan stylish.</p>
+                <p class="price">IDR 985.000</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+            <div class="card">
+                <img src= "Image/produk6.jpg" alt="Produk 6">
+                <h3>Valerique</h3>
+                <p class="desc">Dress biru pastel unik dengan sentuhan playful vintage.</p>
+                <p class="price">IDR 750.700</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+            <div class="card">
+                <img src= "Image/produk7.jpg" alt="Produk 7">
+                <h3>Rosavelle</h3>
+                <p class="desc">Dress drapery feminim dengan kesan anggun dan lembut.</p>
+                <p class="price">IDR 999.999</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+            <div class="card">
+                <img src= "Image/produk8.jpg" alt="Produk 8">
+                <h3>Velouree</h3>
+                <p class="desc">Jumpsuit cream elegan dengan detail classy modern.</p>
+                <p class="price">IDR 899.999</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+            <div class="card">
+                <img src= "Image/produk9.jpg" alt="Produk 9">
+                <h3>Aurene</h3>
+                <p class="desc">Gaun hijau pastel dreamy dengan desain fairy look.</p>
+                <p class="price">IDR 678.900</p>
+			<a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+            <div class="card">
+                <img src= "Image/produk10.jpg" alt="Produk 10">
+                <h3>Velisse</h3>
+                <p class="desc">Mini dress putih modern dengan tampilan simple luxury.</p>
+                <p class="price">IDR 950.000</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+			<div class="card">
+                <img src= "Image/produk11.jpg" alt="Produk 11">
+                <h3>Nevaline</h3>
+                <p class="desc">Dress hijau asimestris yang fresh dan feminim.</p>
+                <p class="price">IDR 1.599.999</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+			<div class="card">
+                <img src= "Image/produk12.jpg" alt="Produk 12">
+                <h3>Lumiere</h3>
+                <p class="desc">Busana Etnik avant-garde dengan nuansa artistic yang bold.</p>
+                <p class="price">IDR 779.999</p>
+                <a href="#kontak" class="btn">Beli Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni" class="testimoni">
+        <h2>Client Experiences</h2>
+        <div class="testi-grid">
+            <div class="testi-box">
+                <p>"Produknya sangat nyaman dipakai dan warna pastel-nya cantik sekali. Cocok untuk dipakai hangout dan berbagai acara formal."</p>
+                <h4>- Aulia, Mahasiswi</h4>
+            </div>
+            <div class="testi-box">
+                <p>"Jahitan rapi dan bahannya jatuh dengan sempurna. Pengiriman juga sangat cepat. Sangat merekomendasikan koleksi Nevara!"</p>
+                <h4>- Sarah, Pekerja Kantoran</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="kontak">
+
+    <div class="kontak-info">
+        <h2>Hubungi Kami</h2>
+        <p>Butuh bantuan atau ingin custom order? Silakan hubungi admin kami.</p>
+        <br>
+
+        <p><strong>Email:</strong> luneafashion@gmail.com</p>
+        <p><strong>WhatsApp:</strong> +62 831-5372-8548</p>
+        <p><strong>Instagram:</strong> @nabilamisha_fashion</p>
+    </div>
+
+    <div class="checkout-form">
+        <h2>Form Fast Checkout</h2>
+
+        <form>
+            <input type="text" placeholder="Nama Lengkap" required>
+
+            <input type="text" placeholder="Nomor WhatsApp aktif" required>
+
+            <input type="text" placeholder="Nama Produk yang Dipesan" required>
+
+            <textarea rows="4" placeholder="Alamat Pengiriman Lengkap" required></textarea>
+        </form>
+
+        <a href="https://wa.me/6283153728548"
+           target="_blank"
+           class="btn wa-btn">
+           Kirim Pesanan
+        </a>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 LUNÉA Fashion | The Art of Soft Glamour. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
